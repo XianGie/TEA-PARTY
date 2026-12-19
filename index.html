@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPIN THE WHEEL | 慈青茶会 Tea Party</title>
+<style>
+:root{--ink:#18384f;--blue:#dff1fc;--pink:#f8dce8;--gold:#f4c75e;--green:#2d8a68}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(140deg,#eaf7ff,#fff7ed 55%,#fcebf2);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 42px}
+header{text-align:center;margin-bottom:18px}
+.eyebrow{display:inline-block;background:#fff;border:1px solid #d5e7f1;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.88rem}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:9px 0 2px;letter-spacing:1px;color:#174b6b}
+.subtitle{font-weight:700;color:#58768a}
+.panel{background:#ffffffdf;border:1px solid #d8eaf4;border-radius:22px;padding:17px;box-shadow:0 10px 28px #24516b12}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.intro h2{font-size:1.05rem;margin:0 0 7px}
+.intro p{margin:5px 0;line-height:1.5;font-size:.94rem}
+.game{display:grid;grid-template-columns:minmax(280px,1fr) minmax(270px,.9fr);gap:22px;align-items:center;margin-top:16px}
+.wheel-area{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wheel-wrap{width:min(76vw,440px);aspect-ratio:1;position:relative;padding:12px}
+.pointer{position:absolute;z-index:5;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:34px solid #173b55;filter:drop-shadow(0 3px 2px #0003)}
+.wheel{width:100%;height:100%;border-radius:50%;border:9px solid #fff;outline:5px solid #d7e8f1;position:relative;overflow:hidden;box-shadow:0 10px 25px #18384f25;transition:transform 5s cubic-bezier(.12,.72,.08,1);background:conic-gradient(from -15deg,#f7c9d9 0deg 30deg,#cde9f8 30deg 60deg,#f9e5a9 60deg 90deg,#d4eadb 90deg 120deg,#e4dafa 120deg 150deg,#f8d8c5 150deg 180deg,#cde9e4 180deg 210deg,#f5d8e9 210deg 240deg,#d6e5fb 240deg 270deg,#f7e7b8 270deg 300deg,#d8edce 300deg 330deg,#f4d5d5 330deg 360deg)}
+.wheel-label{position:absolute;left:50%;top:50%;width:76px;height:45%;margin-left:-38px;margin-top:-22.5%;transform-origin:50% 50%;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-size:clamp(.72rem,1.7vw,.9rem);font-weight:900;color:#173b55}
+.wheel-label span{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#ffffffd9;align-items:center;justify-content:center;box-shadow:0 2px 5px #0001}
+.hub{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:#fff;border:7px solid #e8eef2;display:flex;align-items:center;justify-content:center;font-size:1.65rem;box-shadow:0 3px 8px #0002}
+button{font:inherit;border:0;border-radius:13px;padding:12px 20px;font-weight:850;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.spin{background:#21845f;color:#fff;box-shadow:0 4px 0 #145d42;min-width:190px}
+.reset{background:#e8f2f8;color:#174b6b;border:1px solid #c9e0ed}
+.right{display:flex;flex-direction:column;gap:12px}
+.tip{background:#f2f8fc;border-radius:15px;padding:12px;line-height:1.5;font-size:.92rem}
+.result{min-height:260px}
+.result .tag{display:inline-block;background:#fff0c7;color:#77500a;padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800}
+.result h2{font-size:1.35rem;margin:10px 0}
+.challenge{font-size:1.12rem;line-height:1.55;font-weight:750}
+.lesson{margin-top:14px;padding:13px;border-radius:14px;background:#edf7ee;border-left:5px solid #4b9a67;line-height:1.55}
+.lesson strong{display:block;margin-bottom:5px}
+.empty{color:#6b8495;line-height:1.6;text-align:center;padding:30px 8px}
+.small{font-size:.82rem;color:#607b8c}
+.counter{font-size:.88rem;color:#58768a;text-align:center}
+@media(max-width:720px){.intro{grid-template-columns:1fr}.game{grid-template-columns:1fr}.wheel-wrap{width:min(82vw,390px)}.result{min-height:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eyebrow">慈青茶会 · Tzu Ching Tea Party</div>
+ <h1>🎡 SPIN THE WHEEL</h1>
+ <div class="subtitle">转一转 · 挑战一下 · 传递善念 | Spin, Challenge & Share Kindness</div>
+</header>
+
+<section class="panel intro">
+ <div>
+  <h2>🎮 游戏玩法 | How to Play</h2>
+  <p>1. 点击 <strong>SPIN</strong> 转动转盘。</p>
+  <p>2. 转盘停在哪里，就完成对应的 Challenge。</p>
+  <p>3. 完成后阅读 Lesson Learned，带走一个慈悲小观念。</p>
+ </div>
+ <div>
+  <h2>🎯 Game Rules</h2>
+  <p>1. Press <strong>SPIN</strong> to spin the wheel.</p>
+  <p>2. Complete the challenge where the pointer lands.</p>
+  <p>3. Read the lesson and share kindness!</p>
+ </div>
+</section>
+
+<section class="game">
+ <div class="wheel-area">
+  <div class="wheel-wrap">
+   <div class="pointer"></div>
+   <div class="wheel" id="wheel">
+    <div class="wheel-label" style="transform:rotate(0deg)"><span>1</span></div>
+    <div class="wheel-label" style="transform:rotate(30deg)"><span>2</span></div>
+    <div class="wheel-label" style="transform:rotate(60deg)"><span>3</span></div>
+    <div class="wheel-label" style="transform:rotate(90deg)"><span>4</span></div>
+    <div class="wheel-label" style="transform:rotate(120deg)"><span>5</span></div>
+    <div class="wheel-label" style="transform:rotate(150deg)"><span>6</span></div>
+    <div class="wheel-label" style="transform:rotate(180deg)"><span>7</span></div>
+    <div class="wheel-label" style="transform:rotate(210deg)"><span>8</span></div>
+    <div class="wheel-label" style="transform:rotate(240deg)"><span>9</span></div>
+    <div class="wheel-label" style="transform:rotate(270deg)"><span>10</span></div>
+    <div class="wheel-label" style="transform:rotate(300deg)"><span>11</span></div>
+    <div class="wheel-label" style="transform:rotate(330deg)"><span>12</span></div>
+    <div class="hub">❤️</div>
+   </div>
+  </div>
+  <button class="spin" id="spinBtn">🎡 SPIN NOW！转起来！</button>
+  <div class="counter" id="counter">Ready for your challenge? 准备好了吗？</div>
+ </div>
+ <div class="right">
+  <section class="panel result" aria-live="polite">
+   <span class="tag">YOUR CHALLENGE · 你的挑战</span>
+   <div class="empty" id="resultContent">点击转盘，看看今天会抽到什么挑战！<br>Spin the wheel to reveal your challenge!</div>
+  </section>
+  <div class="tip">
+   <strong>💡 Booth Tip：</strong>
+   可以一个人玩，也可以 2 人或多人轮流挑战。其他参与者可以一起回答、鼓励或补充想法。<br>
+   <span class="small">Solo or group-friendly! Take turns and encourage one another.</span>
+  </div>
+  <button class="reset" id="resetBtn">重新开始 / Reset</button>
+ </div>
+</section>
+</div>
+<script>
+const challenges = [
+ {icon:"😊",title:"慈悲表情 / Compassion Face",task:"做出一个最有爱心、最温暖的表情！<br>Make your warmest and kindest facial expression!",lesson:"慈悲可以从一个微笑开始。A simple smile can be the beginning of compassion."},
+ {icon:"💬",title:"静思语 / Jing Si Aphorism",task:"说出一句你喜欢的静思语，或分享一句鼓励自己的话。<br>Share a Jing Si Aphorism you like, or one encouraging sentence.",lesson:"一句有智慧、有温度的话，可能成为别人继续前进的力量。A thoughtful word can encourage someone to keep going."},
+ {icon:"❤️",title:"换位思考 / Put Yourself in Their Shoes",task:"如果今天你需要帮助，你希望别人怎么对待你？<br>If you needed help today, how would you hope others would treat you?",lesson:"先理解别人的感受，再伸出援手。Treat others with the kindness and respect you would hope to receive."},
+ {icon:"🤔",title:"情境挑战 / What Would You Do?",task:"如果朋友被其他人排斥，你会怎么做？<br>If a friend was being left out, what would you do?",lesson:"主动接纳和陪伴，可以让别人感受到被尊重与关怀。Including someone can help them feel seen, respected and cared for."},
+ {icon:"🥰",title:"温暖一句话 / A Kind Word",task:"对一位正在面对困难的人说一句鼓励的话。<br>Say one encouraging sentence to someone going through a difficult time.",lesson:"温暖的话语不需要花钱，却能带给别人力量。Kind words cost nothing, but they can mean a lot."},
+ {icon:"🎭",title:"慈悲表演 / Act with Compassion",task:"用一个简单动作，表演你如何主动帮助有需要的人。<br>Act out one simple way you could help someone in need.",lesson:"慈悲不只是说出来，更要落实在行动中。Compassion is more than words; it is shown through action."},
+ {icon:"🏠",title:"家庭关怀 / Care for a Family",task:"如果一个家庭突然失去收入，你能提供什么帮助？<br>If a family suddenly lost its source of income, what kind of help could you offer?",lesson:"帮助别人前，先了解他们真正需要什么，再提供合适的支持。Understand what a family truly needs before offering suitable support."},
+ {icon:"💡",title:"慈悲快答 / Quick Compassion Question",task:"慈善一定需要钱吗？说出你的答案。<br>Does charity always require money? Share your answer.",lesson:"慈善不一定需要金钱；时间、关心、陪伴和行动也能传递爱。Charity is not only about money. Time, care and action matter too."},
+ {icon:"🎬",title:"即兴演出 / Act It Out",task:"表演你会如何帮助一位迷路的陌生人。<br>Act out how you would help a stranger who is lost.",lesson:"主动留意身边人的需要，并在适当时给予帮助。Notice the needs around you and offer help when appropriate."},
+ {icon:"🙋",title:"主动关怀 / Take the First Step",task:"说出 3 个你可以主动关怀别人的方式。<br>Name 3 ways you can take the initiative to care for others.",lesson:"关怀不必等待别人开口；一个主动的小行动就能带来改变。You do not always need to wait to be asked. Small, thoughtful actions can make a difference."},
+ {icon:"👀",title:"换个角度 / See Another Perspective",task:"你认为帮助别人时，最重要的是什么？<br>What do you think is the most important thing when helping someone?",lesson:"帮助别人时，要尊重对方的感受、需要与选择。When helping others, respect their feelings, needs and choices."},
+ {icon:"🌟",title:"爱心宣言 / Promise of Kindness",task:"完成这句话：「如果我看到有人需要帮助，我会……」<br>Complete this sentence: “If I see someone who needs help, I will…”",lesson:"让善念不只停留在心里，把它变成每天都能实践的行动。Turn kind intentions into actions you can practise every day."}
+];
+const wheel=document.getElementById("wheel"), spinBtn=document.getElementById("spinBtn"), resultContent=document.getElementById("resultContent"), counter=document.getElementById("counter");
+let rotation=0, spinning=false, spins=0;
+spinBtn.addEventListener("click",()=>{
+ if(spinning)return;
+ spinning=true;spinBtn.disabled=true;resultContent.innerHTML='<div class="empty">转盘转动中...<br>Spinning...</div>';
+ const index=Math.floor(Math.random()*challenges.length);
+ const target=(360-index*30+360)%360;
+ const current=((rotation%360)+360)%360;
+ const delta=5*360+((target-current+360)%360);
+ rotation+=delta;
+ wheel.style.transform=`rotate(${rotation}deg)`;
+ const selected=challenges[index];
+ counter.textContent="Good luck! 祝你挑战成功！";
+ setTimeout(()=>{
+   spins++;
+   resultContent.innerHTML=`<h2>${selected.icon} ${selected.title}</h2><div class="challenge">${selected.task}</div><div class="lesson"><strong>🌱 Lesson Learned｜游戏启发</strong>${selected.lesson}</div>`;
+   counter.textContent=`Challenge ${spins} completed · 已完成 ${spins} 次挑战`;
+   spinning=false;spinBtn.disabled=false;
+ },5100);
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ if(spinning)return;
+ rotation=0;spins=0;wheel.style.transition="none";wheel.style.transform="rotate(0deg)";
+ requestAnimationFrame(()=>requestAnimationFrame(()=>wheel.style.transition="transform 5s cubic-bezier(.12,.72,.08,1)"));
+ resultContent.innerHTML='点击转盘，看看今天会抽到什么挑战！<br>Spin the wheel to reveal your challenge!';
+ counter.textContent="Ready for your challenge? 准备好了吗？";
+});
+</script>
+</body>
+</html>
